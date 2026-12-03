@@ -1,22 +1,15 @@
 /**
  * GET /version → { version: "<package.json version>" }
- * Reads version from package.json to keep it source-of-truth.
+ * package.json stays the single source of truth: the version is read through
+ * getPackageInfo() (shared with /info) instead of parsing the file a second time here.
  */
 import { Router } from 'express'
-import fs from 'node:fs'
-import path from 'node:path'
-import { fileURLToPath } from 'node:url'
-
-const __filename = fileURLToPath(import.meta.url)
-const __dirname = path.dirname(__filename)
+import { getPackageInfo } from '../../utils/appInfo.js'
 
 const router = Router()
 
 router.get('/version', (_req, res) => {
-  const pkg = JSON.parse(
-    fs.readFileSync(path.join(__dirname, '..', '..', '..', 'package.json'), 'utf-8')
-  )
-  res.status(200).json({ version: pkg.version })
+  res.status(200).json({ version: getPackageInfo().version })
 })
 
 export default router
