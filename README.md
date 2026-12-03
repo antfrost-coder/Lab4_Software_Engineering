@@ -41,7 +41,7 @@ Routes are **auto-mounted** from `src/routes/auto/*.route.js` so each student ca
 - **Integration tests** (Supertest) target HTTP endpoints in `test/*.test.js`.
 - **Unit tests** target internal logic in `test/unit/*.test.js`.
 
-Coverage thresholds (Lines/Functions/Statements ≥ 80%, Branches ≥ 70%) are set in `package.json`.  
+Coverage thresholds (Lines/Functions/Statements ≥ 80%, Branches ≥ 70%) are set in `vitest.config.js`.  
 If coverage drops below thresholds, CI fails and blocks the merge (quality gate).
 
 ---
